@@ -1,0 +1,6 @@
+.env
+backend/.env
+backend/node_modules/
+node_modules/
+.netlify/
+npm-debug.log*

@@ -1,0 +1,26 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Never expose backend source/secrets (e.g. backend/.env) on the public site.
+[[redirects]]
+  from = "/backend/*"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/api/contact"
+  to = "/.netlify/functions/contact"
+  status = 200
+
+[dev]
+  publish = "."
+  functions = "netlify/functions"
+  port = 8888
