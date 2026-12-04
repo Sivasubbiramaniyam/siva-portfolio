@@ -43,6 +43,10 @@ app.use((error, req, res, next) => {
   res.status(500).json({ success: false, message: 'Unable to send your message right now.' });
 });
 
-app.listen(port, () => {
-  console.log(`Contact server listening on port ${port}`);
-});
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`Contact server listening on port ${port}`);
+  });
+}
+
+module.exports = app;
